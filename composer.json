@@ -3,10 +3,17 @@
     "type": "typo3-cms-documentation",
     "description": "This guide contains all the information you need, if you localize websites with TYPO3!",
     "license": "OPL-1.0",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "Documentation/CodeSnippets/my_extension"
+        }
+    ],
     "require": {
         "typo3/cms-core": "14.3.x-dev"
     },
     "require-dev": {
+        "myvendor/my-extension": "@dev",
         "typo3/cms-backend": "14.3.x-dev",
         "typo3/cms-beuser": "14.3.x-dev",
         "typo3/cms-extbase": "14.3.x-dev",
@@ -17,6 +24,7 @@
         "typo3/cms-info": "14.3.x-dev",
         "typo3/cms-install": "14.3.x-dev",
         "typo3/cms-lowlevel": "14.3.x-dev",
+        "typo3/testing-framework": "^9",
         "typo3/theme-camino": "14.3.x-dev"
     },
     "minimum-stability": "dev",
@@ -29,6 +37,11 @@
         "bin-dir": ".Build/bin",
         "sort-packages": true,
         "vendor-dir": ".Build/vendor"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "T3docs\\GuideTranslate\\Tests\\": "Tests/"
+        }
     },
     "extra": {
         "typo3/cms": {
